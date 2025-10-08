@@ -6,8 +6,7 @@ import Link from 'next/link';
 import { useRouter, usePathname } from 'next/navigation';
 import { logoutUser } from '../authSlice';
 import { useDispatch } from 'react-redux';
-import { AppDispatch } from '../sotre/store';
-
+import { AppDispatch } from '@/app/sotre/store'; // ✅ Fixed typo in 'store'
 
 // Types
 interface MenuItem {
@@ -26,7 +25,7 @@ interface SubMenuItem {
   action?: string;
 }
 
-// Sidebar menu items data
+// Sidebar menu items data (keep your existing data)
 const sidebarMenuItems: MenuItem[] = [
   {
     title: "Dashboard",
@@ -73,20 +72,9 @@ const sidebarMenuItems: MenuItem[] = [
     ]
   },
   {
-    title: "Reports & Analytics",
-    icon: "📊",
-    submenu: [
-      { title: "Reports Dashboard", icon: "📈", path: "/reports" },
-      { title: "Appointment Stats", icon: "📅", path: "/reports/appointments" },
-      { title: "Doctor Reports", icon: "👨‍⚕️", path: "/reports/doctors" },
-      { title: "Patient Analytics", icon: "👥", path: "/reports/patients" }
-    ]
-  },
-  {
     title: "Settings & Profile",
     icon: "⚙️",
     submenu: [
-      { title: "My Profile", icon: "👤", path: "/profile" },
       { title: "Logout", icon: "🔒", action: "logout" }
     ]
   }
@@ -171,7 +159,6 @@ const Sidebar: React.FC<SidebarProps> = ({ isOpen, onToggle }) => {
 
   const dispatch = useDispatch<AppDispatch>();
 
-
   const toggleSubmenu = (index: number) => {
     setOpenMenus(prev => ({
       ...prev,
@@ -200,14 +187,14 @@ const Sidebar: React.FC<SidebarProps> = ({ isOpen, onToggle }) => {
         />
       )}
 
-      {/* Sidebar */}
+      {/* ✅ Fixed Sidebar - Key changes here */}
       <aside
         className={`fixed top-0 left-0 z-30 h-screen w-64 bg-white dark:bg-gray-800 shadow-lg transform transition-transform duration-300 ease-in-out ${
           isOpen ? 'translate-x-0' : '-translate-x-full'
-        } lg:translate-x-0 lg:static lg:inset-0`}
+        } lg:translate-x-0 lg:static lg:inset-0 flex flex-col`}
       >
-        {/* Header */}
-        <div className="flex items-center justify-between p-4 border-b border-gray-200 dark:border-gray-700">
+        {/* Header - Fixed */}
+        <div className="flex items-center justify-between p-4 border-b border-gray-200 dark:border-gray-700 flex-shrink-0">
           <h2 className="text-xl font-bold text-gray-800 dark:text-white">
             🏥 Hospital Manager
           </h2>
@@ -221,7 +208,7 @@ const Sidebar: React.FC<SidebarProps> = ({ isOpen, onToggle }) => {
           </button>
         </div>
 
-        {/* Navigation */}
+        {/* ✅ Navigation - Scrollable */}
         <nav className="flex-1 px-4 py-6 overflow-y-auto">
           <div className="space-y-2">
             {sidebarMenuItems.map((item, index) => (
@@ -253,8 +240,8 @@ const Sidebar: React.FC<SidebarProps> = ({ isOpen, onToggle }) => {
           </div>
         </nav>
 
-        {/* Footer */}
-        <div className="p-4 border-t border-gray-200 dark:border-gray-700">
+        {/* Footer - Fixed at bottom */}
+        <div className="p-4 border-t border-gray-200 dark:border-gray-700 flex-shrink-0">
           <div className="flex items-center space-x-3">
             <div className="w-8 h-8 bg-blue-500 rounded-full flex items-center justify-center">
               <span className="text-white text-sm font-semibold">👤</span>

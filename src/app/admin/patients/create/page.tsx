@@ -272,8 +272,8 @@ const AddPatientPage: React.FC = () => {
       <div className="mb-8">
         <div className="flex items-center justify-between mb-4">
           <div>
-            <h1 className="text-3xl font-bold text-gray-900">Add New Patient</h1>
-            <p className="text-gray-600 mt-2">Enter patient information to register them in the system</p>
+            <h1 className="text-3xl font-bold text-white">Add New Patient</h1>
+            <p className="text-gray-200 mt-2">Enter patient information to register them in the system</p>
           </div>
           <button
             type="button"

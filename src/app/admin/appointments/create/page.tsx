@@ -478,8 +478,8 @@ const handleTimeSelect = (time: string) => {
       <div className="mb-8">
         <div className="flex items-center justify-between mb-4">
           <div>
-            <h1 className="text-3xl font-bold text-gray-900">Book New Appointment</h1>
-            <p className="text-gray-600 mt-2">Schedule a patient appointment with available doctors</p>
+            <h1 className="text-3xl font-bold text-white">Book New Appointment</h1>
+            <p className="text-gray-400 mt-2">Schedule a patient appointment with available doctors</p>
           </div>
           <button
             type="button"

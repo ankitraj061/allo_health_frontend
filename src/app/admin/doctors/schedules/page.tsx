@@ -290,7 +290,7 @@ const DoctorSchedulePage: React.FC = () => {
     <div className="p-6">
       {/* Header */}
       <div className="mb-6">
-        <h1 className="text-2xl font-bold mb-4">Doctor Schedules</h1>
+        <h1 className="text-3xl text-white font-bold mb-6">Doctor Schedules</h1>
 
         {/* Error Display */}
         {error && (
@@ -308,21 +308,21 @@ const DoctorSchedulePage: React.FC = () => {
         {/* Controls */}
         <div className="flex flex-wrap gap-4 mb-6">
           <div>
-            <label className="block text-sm font-medium mb-1">Date</label>
+            <label className="block text-gray-200 text-sm font-medium mb-1">Date</label>
             <input
               type="date"
               value={selectedDate}
               onChange={(e) => setSelectedDate(e.target.value)}
-              className="px-3 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="px-3 bg-white py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
             />
           </div>
 
           <div>
-            <label className="block text-sm font-medium mb-1">View Mode</label>
+            <label className="block text-gray-200 text-sm font-medium mb-1">View Mode</label>
             <select
               value={viewMode}
               onChange={(e) => setViewMode(e.target.value as ViewMode)}
-              className="px-3 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="px-3 bg-white py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
             >
               <option value="overview">Schedule Overview</option>
               <option value="detailed">Detailed Schedule</option>
@@ -331,11 +331,11 @@ const DoctorSchedulePage: React.FC = () => {
 
           {viewMode === 'detailed' && (
             <div>
-              <label className="block text-sm font-medium mb-1">Doctor</label>
+              <label className="block text-gray-200 text-sm font-medium mb-1">Doctor</label>
               <select
                 value={selectedDoctorId || ''}
                 onChange={(e) => setSelectedDoctorId(Number(e.target.value) || null)}
-                className="px-3 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="px-3 bg-white py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
               >
                 <option value="">Select Doctor</option>
                 {doctors.map((doctor: Doctor) => (
@@ -415,7 +415,7 @@ const DoctorSchedulePage: React.FC = () => {
       {/* Schedule Overview */}
       {viewMode === 'overview' && (
         <div className="space-y-6">
-          <h2 className="text-xl font-semibold">Schedule Overview</h2>
+          <h2 className="text-xl text-gray-300 font-semibold">Schedule Overview</h2>
           
           <div className="grid gap-6 lg:grid-cols-2">
             {scheduleOverview.map((doctor: ScheduleOverview) => (

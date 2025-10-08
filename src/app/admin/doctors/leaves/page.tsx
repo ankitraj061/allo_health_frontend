@@ -334,7 +334,7 @@ const DoctorLeavePage: React.FC = () => {
     <div className="p-6">
       {/* Header */}
       <div className="mb-6">
-        <h1 className="text-2xl font-bold mb-4">Doctor Leave Management</h1>
+        <h1 className="text-3xl text-white font-bold mb-6">Doctor Leave Management</h1>
 
         {/* Success/Error Messages */}
         {error && (
@@ -364,11 +364,11 @@ const DoctorLeavePage: React.FC = () => {
         {/* Controls */}
         <div className="flex flex-wrap gap-4 mb-6">
           <div>
-            <label className="block text-sm font-medium mb-1">View</label>
+            <label className="block text-gray-200 text-sm font-medium mb-1">View</label>
             <select
               value={viewMode}
               onChange={(e) => setViewMode(e.target.value as 'all' | 'upcoming' | 'past')}
-              className="px-3 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="px-3 bg-white py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
             >
               <option value="upcoming">Upcoming Leaves</option>
               <option value="past">Past Leaves</option>
@@ -377,23 +377,23 @@ const DoctorLeavePage: React.FC = () => {
           </div>
 
           <div>
-            <label className="block text-sm font-medium mb-1">Filter by Date</label>
+            <label className="block text-gray-200 text-sm font-medium mb-1">Filter by Date</label>
             <input
               type="date"
               value={filterDate}
               onChange={(e) => setFilterDate(e.target.value)}
-              className="px-3 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="px-3 bg-white py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
             />
           </div>
 
           <div>
-            <label className="block text-sm font-medium mb-1">Search Doctor</label>
+            <label className="block text-gray-200 text-sm font-medium mb-1">Search Doctor</label>
             <input
               type="text"
               placeholder="Doctor name or specialization..."
               value={filterDoctor}
               onChange={(e) => setFilterDoctor(e.target.value)}
-              className="px-3 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="px-3 bg-white py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
             />
           </div>
 

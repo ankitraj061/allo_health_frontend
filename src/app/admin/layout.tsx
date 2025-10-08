@@ -2,7 +2,7 @@
 "use client";
 
 import React, { useState } from "react";
-import Sidebar from "@/app/admin/Sidebar";
+import Sidebar from "./Sidebar"; // ✅ Fixed path
 
 export default function AdminLayout({
   children,
@@ -12,14 +12,14 @@ export default function AdminLayout({
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
   return (
-    <div className="flex min-h-screen bg-gray-50 dark:bg-gray-900">
-      {/* Sidebar */}
+    <div className="flex h-screen bg-gray-50 dark:bg-gray-900 overflow-hidden">
+      {/* ✅ Sidebar - Fixed position */}
       <Sidebar isOpen={sidebarOpen} onToggle={() => setSidebarOpen(!sidebarOpen)} />
 
-      {/* Main Content */}
-      <div className="flex-1 flex flex-col">
-        {/* Header / Navbar */}
-        <header className="flex items-center justify-between bg-white dark:bg-gray-800 shadow p-4 sticky top-0 z-20">
+      {/* ✅ Main Content Area - Properly positioned */}
+      <div className="flex-1 flex flex-col lg:ml-0">
+        {/* Header - Fixed at top */}
+        <header className="flex items-center justify-between bg-white dark:bg-gray-800 shadow p-4 z-10 flex-shrink-0">
           <button
             className="lg:hidden text-gray-700 dark:text-gray-300"
             onClick={() => setSidebarOpen(true)}
@@ -43,8 +43,12 @@ export default function AdminLayout({
           </h1>
         </header>
 
-        {/* Page content */}
-        <main className="flex-1 p-6 overflow-y-auto">{children}</main>
+        {/* ✅ Main Content - Scrollable */}
+        <main className="flex-1 overflow-y-auto">
+          <div className="p-6">
+            {children}
+          </div>
+        </main>
       </div>
     </div>
   );

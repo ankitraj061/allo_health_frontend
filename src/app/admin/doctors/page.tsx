@@ -349,7 +349,7 @@ const AllDoctorsPage: React.FC = () => {
     <div className="p-6">
       {/* Header */}
       <div className="mb-6">
-        <h1 className="text-2xl font-bold mb-4">All Doctors</h1>
+        <h1 className="text-2xl text-white font-bold mb-4">All Doctors</h1>
         
         {/* Error Display */}
         {error && (
