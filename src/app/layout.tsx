@@ -16,8 +16,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "TrueCode",
-  description: "A Coding Platform",
+  title: "Allo Health",
+  description: "A Healthcare Management Platform",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

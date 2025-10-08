@@ -1,7 +1,7 @@
 // app/admin/dashboard/page.tsx
 "use client";
 import axios, { AxiosError } from 'axios';
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback, useRef } from 'react';
 import Link from 'next/link';
 import { axiosClient } from '@/app/utils/axiosClient';
 import { JSX } from 'react';
@@ -166,29 +166,24 @@ const DashboardPage: React.FC = () => {
   const [recentActivity, setRecentActivity] = useState<RecentActivity[]>([]);
   const [quickStats, setQuickStats] = useState<QuickStats | null>(null);
   const [autoRefresh, setAutoRefresh] = useState<boolean>(true);
-  const [refreshInterval, setRefreshInterval] = useState<NodeJS.Timeout | null>(null);
+  
+  // ✅ Use useRef to store the interval ID instead of state
+  const intervalRef = useRef<NodeJS.Timeout | null>(null);
 
-  // Fetch dashboard data on component mount
-  useEffect(() => {
-    fetchDashboardData();
+  // ✅ Helper function for generating hourly data
+  const generateHourlyData = useCallback((appointments: Appointment[]): Array<{ hour: number; count: number }> => {
+    const hourlyData = Array.from({ length: 24 }, (_, hour) => ({ hour, count: 0 }));
+    appointments.forEach((apt: Appointment) => {
+      const hour = new Date(apt.dateTime).getHours();
+      if (hour >= 0 && hour < 24) {
+        hourlyData[hour].count++;
+      }
+    });
+    return hourlyData.filter(h => h.count > 0).slice(0, 12);
   }, []);
 
-  // Auto-refresh setup
-  useEffect(() => {
-    if (autoRefresh) {
-      const interval = setInterval(() => {
-        fetchDashboardData(true); // Silent refresh
-      }, 30000); // Refresh every 30 seconds
-      setRefreshInterval(interval);
-      
-      return () => clearInterval(interval);
-    } else if (refreshInterval) {
-      clearInterval(refreshInterval);
-      setRefreshInterval(null);
-    }
-  }, [autoRefresh, refreshInterval]);
-
-  const fetchDashboardData = async (silent: boolean = false): Promise<void> => {
+  // ✅ Memoize the fetchDashboardData function to prevent recreating it on every render
+  const fetchDashboardData = useCallback(async (silent: boolean = false): Promise<void> => {
     try {
       if (!silent) setLoading(true);
       setError('');
@@ -290,19 +285,35 @@ const DashboardPage: React.FC = () => {
     } finally {
       if (!silent) setLoading(false);
     }
-  };
+  }, [backendUrl, generateHourlyData]); // ✅ Only include stable dependencies
 
-  // ✅ Properly typed helper function
-  const generateHourlyData = (appointments: Appointment[]): Array<{ hour: number; count: number }> => {
-    const hourlyData = Array.from({ length: 24 }, (_, hour) => ({ hour, count: 0 }));
-    appointments.forEach((apt: Appointment) => {
-      const hour = new Date(apt.dateTime).getHours();
-      if (hour >= 0 && hour < 24) {
-        hourlyData[hour].count++;
+  // ✅ Fetch dashboard data on component mount
+  useEffect(() => {
+    fetchDashboardData();
+  }, [fetchDashboardData]);
+
+  // ✅ Fixed auto-refresh setup - removed refreshInterval from dependencies
+  useEffect(() => {
+    // Clear existing interval when autoRefresh changes
+    if (intervalRef.current) {
+      clearInterval(intervalRef.current);
+      intervalRef.current = null;
+    }
+
+    if (autoRefresh) {
+      intervalRef.current = setInterval(() => {
+        fetchDashboardData(true); // Silent refresh
+      }, 30000); // Refresh every 30 seconds
+    }
+
+    // Cleanup function
+    return () => {
+      if (intervalRef.current) {
+        clearInterval(intervalRef.current);
+        intervalRef.current = null;
       }
-    });
-    return hourlyData.filter(h => h.count > 0).slice(0, 12);
-  };
+    };
+  }, [autoRefresh, fetchDashboardData]); // ✅ Only depend on autoRefresh and stable fetchDashboardData
 
   const formatTime = (timestamp: string): string => {
     return new Date(timestamp).toLocaleTimeString('en-US', {
