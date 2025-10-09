@@ -39,7 +39,7 @@ const sidebarMenuItems: MenuItem[] = [
     submenu: [
       { title: "All Patients", icon: "📋", path: "/admin/patients" },
       { title: "Add Patient", icon: "➕", path: "/admin/patients/create" },
-      { title: "Search Patients", icon: "🔍", path: "/admin/patients/search" }
+    
     ]
   },
   {
@@ -57,8 +57,7 @@ const sidebarMenuItems: MenuItem[] = [
     submenu: [
       { title: "All Appointments", icon: "📋", path: "/admin/appointments" },
       { title: "Book Appointment", icon: "➕", path: "/admin/appointments/create" },
-      { title: "Calendar View", icon: "📊", path: "/admin/appointments/calendar" },
-      { title: "Search Appointments", icon: "🔍", path: "/admin/appointments/search" }
+      { title: "Calendar View", icon: "📊", path: "/admin/appointments/calendar" }
     ]
   },
   {
@@ -72,7 +71,7 @@ const sidebarMenuItems: MenuItem[] = [
     ]
   },
   {
-    title: "Settings & Profile",
+    title: "Settings",
     icon: "⚙️",
     submenu: [
       { title: "Logout", icon: "🔒", action: "logout" }

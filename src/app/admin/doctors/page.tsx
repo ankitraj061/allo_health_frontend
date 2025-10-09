@@ -371,13 +371,13 @@ const AllDoctorsPage: React.FC = () => {
             placeholder="Search doctors..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            className="flex-1 px-3 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className="flex-1 bg-white px-3 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
           />
           
           <select
             value={filterSpecialization}
             onChange={(e) => setFilterSpecialization(e.target.value)}
-            className="px-3 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className="px-3 bg-white py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
           >
             <option value="">All Specializations</option>
             {SPECIALIZATIONS.map(spec => (

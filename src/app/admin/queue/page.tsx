@@ -341,8 +341,8 @@ const CurrentQueuePage: React.FC = () => {
       <div className="mb-6">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-4">
           <div>
-            <h1 className="text-2xl font-bold text-gray-900">Current Queue</h1>
-            <p className="text-gray-200 mt-1">
+            <h1 className="text-2xl font-bold text-white">Current Queue</h1>
+            <p className="text-gray-400 mt-1">
               Real-time view of all patient queues across departments
             </p>
           </div>
@@ -830,7 +830,7 @@ const CurrentQueuePage: React.FC = () => {
                   <option value="WAITING">Waiting</option>
                   <option value="WITH_DOCTOR">With Doctor</option>
                   <option value="COMPLETED">Completed</option>
-                  <option value="CANCELLED">Cancelled</option>
+                  <option value="SKIPPED">Skipped</option>
                 </select>
               </div>
 
