@@ -592,7 +592,7 @@ const DashboardPage: React.FC = () => {
                           <p className="text-sm text-gray-900">{activity.message}</p>
                           <p className="text-xs text-gray-500">{formatDateTime(activity.timestamp)}</p>
                         </div>
-                        <div className="flex-shrink-0">
+                        {/* <div className="flex-shrink-0">
                           <span className={`inline-flex items-center px-2 py-1 rounded-full text-xs font-medium ${
                             activity.priority === 'high' 
                               ? 'bg-red-100 text-red-800'
@@ -602,7 +602,7 @@ const DashboardPage: React.FC = () => {
                           }`}>
                             {activity.priority}
                           </span>
-                        </div>
+                        </div> */}
                       </div>
                     ))}
                   </div>

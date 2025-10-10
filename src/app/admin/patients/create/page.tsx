@@ -278,7 +278,7 @@ const AddPatientPage: React.FC = () => {
           <button
             type="button"
             onClick={() => router.push('/admin/patients')}
-            className="flex items-center px-4 py-2 text-gray-600 hover:text-gray-800 border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors"
+            className="flex bg-white items-center px-4 py-2 text-gray-600 hover:text-gray-800 border rounded-lg hover:bg-gray-50 transition-colors"
           >
             <svg className="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
@@ -292,7 +292,7 @@ const AddPatientPage: React.FC = () => {
           <button
             type="button"
             onClick={resetForm}
-            className="px-3 py-1 text-sm text-gray-600 hover:text-gray-800 border border-gray-300 rounded hover:bg-gray-50"
+            className="px-3 py-1 text-sm text-gray-600 bg-white hover:text-gray-800 border border-gray-300 rounded hover:bg-gray-50"
           >
             Clear Form
           </button>
@@ -300,7 +300,7 @@ const AddPatientPage: React.FC = () => {
             <button
               type="button"
               onClick={quickFillDemo}
-              className="px-3 py-1 text-sm text-blue-600 hover:text-blue-800 border border-blue-300 rounded hover:bg-blue-50"
+              className="px-3 py-1 text-sm text-blue-600 hover:text-blue-800 border border-blue-300 roundedn bg-blue-50"
             >
               Quick Fill (Demo)
             </button>
